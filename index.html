@@ -2,164 +2,485 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bolão | Menu Principal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bolão | Painel do Bolão</title>
     <style>
-        :root { 
-            --primary: #209869; 
-            --primary-light: #26d08b; 
-            --bg: #0f172a; 
-            --card-bg: #1e293b; 
-            --text: #f8fafc; 
-            --text-dim: #94a3b8;
+        :root {
+            --primary: #209869; --primary-light: #26d08b; --bg: #0f172a; --card-bg: #1e293b;
+            --text: #f8fafc; --text-dim: #94a3b8; --erro: #f87171; --ouro: #f3c94f;
             --admin-gradient: linear-gradient(135deg, #1e293b 0%, #4c1d95 100%);
         }
-        
-        body { 
-            background-color: var(--bg); 
-            color: var(--text); 
-            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh; 
-            margin: 0; 
-            padding: 20px; 
-            box-sizing: border-box; 
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; max-width: 100%; overflow-x: clip; }
+        [hidden] { display: none !important; }
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% -10%, rgba(38,208,139,0.12), transparent 55%);
+            color: var(--text); font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; min-height: 100dvh; margin: 0; padding: 20px;
+            max-width: 100%; overflow-x: clip; touch-action: manipulation;
         }
-        
-        .container { 
-            width: 100%; 
-            max-width: 420px; 
-            background: var(--card-bg); 
-            padding: 40px 30px; 
-            border-radius: 24px; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
-            border: 1px solid rgba(255,255,255,0.1); 
-            text-align: center;
-            animation: fadeIn 0.6s ease;
+        .container {
+            min-width: 0; width: 100%; max-width: 440px; margin: auto 0; background: linear-gradient(180deg, rgba(38,208,139,0.07), rgba(38,208,139,0) 170px), var(--card-bg); padding: 32px 24px;
+            border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+        }
+        .tela { display: none; }
+        .tela.ativa { display: block; animation: fadeIn .4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { text-align: center; color: var(--primary-light); margin: 0 0 8px; font-size: 26px; letter-spacing: 1px; }
+        h2 { margin: 0 0 6px; font-size: 20px; }
+        .subtitle { text-align: center; color: var(--text-dim); font-size: 14px; margin: 0 0 24px; }
+
+
+        /* ----- Marca (igual ao index) ----- */
+        h1.marca {
+            position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+            margin: 0 0 12px; padding: 20px; color: var(--text); font-size: inherit; line-height: 1; letter-spacing: 0;
+            border-radius: 20px; border: 1px solid rgba(38,208,139,0.28);
+            background: linear-gradient(135deg, rgba(15,23,42,0.55), rgba(15,23,42,0.25));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 24px rgba(0,0,0,0.25);
+        }
+        h1.marca::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 50% 50%, rgba(38,208,139,0.32), rgba(38,208,139,0) 70%); animation: pulsa 4s ease-in-out infinite; }
+        @keyframes pulsa { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+        .marca-texto { position: relative; display: flex; flex-direction: column; align-items: center; }
+        .marca-nome {
+            font-size: 46px; font-weight: 900; letter-spacing: -1px; line-height: 1.05;
+            background: linear-gradient(180deg, #ffffff 10%, #9cf0c9 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 0 #0d6b47) drop-shadow(0 2px 0 #0b5a3c) drop-shadow(0 3px 0 #094a32) drop-shadow(0 8px 8px rgba(0,0,0,0.4));
+        }
+        .marca-sub { margin-top: 10px; font-size: 13px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #f3c94f; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+        .marca-sub::before, .marca-sub::after { content: ""; width: 16px; height: 2px; border-radius: 2px; background: #f3c94f; opacity: .85; }
+        .estrela { position: absolute; width: 14px; height: 14px; animation: cintila 2.8s ease-in-out infinite; }
+        .estrela.e1 { top: -10px; left: -28px; fill: #fff; }
+        .estrela.e2 { bottom: -6px; right: -28px; fill: #ffe27a; animation-delay: -1.4s; }
+        @keyframes cintila { 0%, 100% { opacity: .15; transform: scale(.5); } 50% { opacity: 1; transform: scale(1); } }
+        .container:not([data-tela="telaHome"]) h1.marca { padding: 10px 14px; }
+        .container:not([data-tela="telaHome"]) .marca-nome { font-size: 28px; }
+        .container:not([data-tela="telaHome"]) .marca-sub { font-size: 10px; letter-spacing: 3px; margin-top: 6px; }
+        .container:not([data-tela="telaHome"]) .estrela { width: 10px; height: 10px; }
+        .container:not([data-tela="telaHome"]) .estrela.e1 { left: -20px; top: -6px; }
+        .container:not([data-tela="telaHome"]) .estrela.e2 { right: -20px; bottom: -4px; }
+        @media (max-width: 480px) { .marca-nome { font-size: 40px; } .marca-sub { font-size: 12px; letter-spacing: 3px; } .container:not([data-tela="telaHome"]) .marca-nome { font-size: 24px; } }
+
+        /* ----- Botões da tela inicial ----- */
+        a.btn { text-decoration: none; text-align: center; }
+        .menu .btn { margin-top: 0; }
+        .btn-grande { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 20px 16px; font-size: 17px; letter-spacing: .3px; }
+        .btn-contorno { background: transparent; border: 2px solid var(--primary); box-shadow: none; color: #fff; padding: 15px; font-size: 15px; }
+        .btn-contorno:hover { background: var(--primary); }
+        .btn-admin { background: transparent; border: none; box-shadow: none; color: var(--text-dim); font-size: 11px; font-weight: 400; padding: 8px; margin-top: 14px !important; opacity: .18; transition: opacity .3s; }
+        .btn-admin:hover, .btn-admin:focus-visible { background: transparent; transform: none; opacity: .8; }
+        .home-tit { text-align: center; margin: 0 0 4px; font-size: 18px; }
+
+        /* ----- Menu ----- */
+        .menu { display: flex; flex-direction: column; gap: 12px; }
+        .opcao {
+            display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; text-align: left; cursor: pointer;
+            color: var(--text); font-family: inherit; text-decoration: none; background: #0f172a;
+            border: 1px solid #334155; border-radius: 16px; transition: border-color .25s, transform .25s, background .25s;
+        }
+        .opcao:hover { border-color: var(--primary-light); transform: translateY(-2px); background: rgba(38,208,139,0.06); }
+        .opcao.destaque { border-color: rgba(38,208,139,0.55); background: rgba(38,208,139,0.10); }
+        .op-ico { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-size: 24px; background: rgba(255,255,255,0.05); border-radius: 12px; }
+        .op-txt { flex: 1; min-width: 0; }
+        .op-txt strong { display: block; font-size: 15px; letter-spacing: .3px; }
+        .op-txt small { display: block; color: var(--text-dim); font-size: 12.5px; margin-top: 2px; line-height: 1.35; }
+        .op-seta { color: var(--text-dim); font-size: 18px; }
+        .opcao.admin { padding: 11px 14px; opacity: .8; }
+        .opcao.admin .op-ico { width: 32px; height: 32px; font-size: 16px; }
+        .opcao.admin .op-txt strong { font-size: 13px; font-weight: 500; color: var(--text-dim); }
+        .opcao.admin:hover { background: var(--admin-gradient); border-color: #6d28d9; opacity: 1; }
+        .sep { height: 1px; background: rgba(255,255,255,0.07); margin: 4px 0; }
+
+        /* ----- Elementos comuns ----- */
+        .voltar { background: none; border: none; color: var(--text-dim); font-size: 14px; cursor: pointer; padding: 4px 0; margin-bottom: 10px; font-family: inherit; }
+        .voltar:hover { color: var(--text); }
+        label { display: block; margin: 0 0 6px; color: var(--text-dim); font-size: 14px; }
+        input {
+            width: 100%; padding: 14px; background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+            color: white; font-size: 18px; font-family: inherit; outline: none; transition: border-color .3s; letter-spacing: .5px;
+        }
+        input:focus { border-color: var(--primary-light); }
+        input.invalido { border-color: var(--erro); }
+        .btn {
+            width: 100%; padding: 16px; margin-top: 14px; border: none; border-radius: 12px; cursor: pointer; display: block;
+            background: linear-gradient(180deg, #27ad79, #209869); box-shadow: 0 6px 16px rgba(32,152,105,0.35);
+            color: white; font-weight: bold; font-size: 15px; font-family: inherit; transition: transform .25s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:disabled { background: #475569; box-shadow: none; cursor: not-allowed; transform: none; }
+        .btn-ouro { background: linear-gradient(180deg, #fff0a6, #e8bb3a); color: #3a2a00; box-shadow: 0 6px 16px rgba(232,187,58,0.25); }
+        .btn-sm { padding: 11px; margin-top: 10px; font-size: 13px; }
+        .msg { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14px; text-align: center; display: none; }
+        .msg.show { display: block; }
+        .msg.erro { color: var(--erro); background: rgba(248,113,113,0.10); border: 1px solid rgba(248,113,113,0.45); }
+        .msg.vazio { color: var(--text); background: rgba(243,201,79,0.10); border: 1px solid rgba(243,201,79,0.45); }
+        .dica { color: var(--text-dim); font-size: 12.5px; margin: 10px 0 0; text-align: center; }
+
+
+        /* ----- Resultados ----- */
+        .container[data-tela="telaResultados"] { max-width: 1080px; }
+        .res-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .res-topo h2 { margin: 0; font-size: 22px; }
+        .res-topo small { color: var(--primary-light); font-weight: 700; font-size: 13px; background: rgba(38,208,139,0.12); border: 1px solid rgba(38,208,139,0.4); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+        .resumo { display: grid; gap: 14px; padding: 16px; border-radius: 18px; border: 1px solid #334155; background: rgba(255,255,255,0.03); }
+        .resumo-id { min-width: 0; }
+        .resumo-nome { font-size: 19px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+        .resumo-tel { color: var(--text-dim); font-size: 13.5px; margin-top: 3px; }
+        .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .stats div { min-width: 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px 4px; text-align: center; }
+        .stats b { display: block; font-size: 22px; line-height: 1.1; }
+        .stats small { display: block; font-size: 10.5px; color: var(--text-dim); margin-top: 3px; }
+        .stats .pend b { color: var(--ouro); }
+        .stats .conf b { color: var(--primary-light); }
+        .hist-tit { margin: 22px 0 2px; font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--text-dim); }
+        .lista-part { display: grid; gap: 12px; margin-top: 10px; grid-template-columns: minmax(0, 1fr); }
+        .part {
+            position: relative; overflow: hidden; min-width: 0; display: flex; flex-direction: column; padding: 16px 16px 16px 20px;
+            border-radius: 16px; border: 1px solid rgba(38,208,139,0.28);
+            background: radial-gradient(circle at 100% 0%, rgba(243,201,79,0.10), rgba(243,201,79,0) 50%), linear-gradient(135deg, #1b4a43 0%, #17324a 45%, #11203a 100%);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+        }
+        .part::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--ouro); }
+        .part.pago::before { background: var(--primary-light); }
+        .part-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .part-id { min-width: 0; }
+        .part-id small { display: block; color: var(--text-dim); font-size: 11px; }
+        .part-id strong { display: block; font-size: 17px; overflow-wrap: anywhere; }
+        .badge { flex: none; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+        .badge.pendente { color: var(--ouro); background: rgba(243,201,79,0.14); border: 1px solid rgba(243,201,79,0.6); }
+        .badge.pago { color: var(--primary-light); background: rgba(38,208,139,0.16); border: 1px solid rgba(38,208,139,0.7); }
+        .part-dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+        .part-dados div { min-width: 0; background: rgba(10,18,34,0.42); border-radius: 10px; padding: 8px 10px; }
+        .part-dados small { display: block; font-size: 10.5px; color: var(--text-dim); }
+        .part-dados b { display: block; font-size: 14.5px; margin-top: 2px; overflow-wrap: anywhere; }
+        .part.pago .vl b { color: var(--primary-light); }
+        .part.pendente .vl b { color: var(--ouro); }
+        .part .btn { margin-top: auto; padding: 13px; font-size: 14px; }
+
+        @media (min-width: 640px) { .lista-part { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 960px) {
+            .resumo { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); align-items: center; padding: 20px 24px; }
+            .resumo-nome { font-size: 24px; }
+            .stats { gap: 12px; }
+            .stats div { padding: 14px 6px; }
+            .stats b { font-size: 28px; }
+            .stats small { font-size: 12px; }
+            .lista-part { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        }
+        @media (max-width: 440px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+        /* ---------- Espelho dos jogos ---------- */
+        .espelho {
+            background: linear-gradient(180deg, #14233a, #0f1a2e); border: 1px solid rgba(38,208,139,0.35);
+            border-radius: 18px; padding: 12px; box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+        }
+        .esp-cab { text-align: center; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .esp-titulo { font-size: 15px; font-weight: 900; letter-spacing: .8px; color: #fff; }
+        .esp-titulo span { color: #f3c94f; }
+        .esp-part { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--text-dim); }
+        .esp-part strong { color: var(--text); font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .esp-part em { font-style: normal; font-size: 11px; white-space: nowrap; }
+        .esp-cotas { display: grid; gap: 10px; margin: 10px 0; align-content: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+        .esp-cota {
+            background: radial-gradient(circle at 100% 0%, rgba(243,201,79,0.12), rgba(243,201,79,0) 50%), linear-gradient(135deg, #1b4a43 0%, #17324a 45%, #11203a 100%);
+            border: 1px solid rgba(38,208,139,0.28); border-radius: 12px; padding: 10px 12px; min-width: 0;
+            container-type: inline-size;
+        }
+        .esp-cota-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .esp-cota-nome { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; color: var(--primary-light); }
+        .esp-cota-nome::before { content: "‹ "; color: #f3c94f; }
+        .esp-cota-nome::after { content: " ›"; color: #f3c94f; }
+        .esp-cota-val { font-size: 10.5px; color: var(--text-dim); }
+        /* Padrão único: TODAS as dezenas em bolinhas verdes, qualquer quantidade de cotas */
+        .esp-jogo { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 6px; margin-top: 6px; }
+        .esp-jogo .lb { color: var(--text-dim); font-size: 11px; font-weight: 700; }
+        .esp-jogo .lb-l { display: none; }
+        .esp-nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+        .esp-nums .n {
+            justify-self: center; width: 100%; max-width: 44px; aspect-ratio: 1; border-radius: 50%;
+            display: grid; place-items: center; line-height: 1; text-align: center;
+            font-size: 13px; font-weight: 800; color: #04281a; font-variant-numeric: tabular-nums;
+            background: radial-gradient(circle at 35% 28%, #7af0bb, #22a874 62%, #137a53); box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+        }
+        @supports (width: 1cqi) {
+            .esp-nums { gap: clamp(2px, 1.6cqi, 8px); }
+            .esp-nums .n { font-size: clamp(9px, 4.6cqi, 17px); }
         }
 
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(20px); } 
-            to { opacity: 1; transform: translateY(0); } 
+        .esp-total { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 6px; }
+        .esp-total div { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 6px 8px; text-align: center; }
+        .esp-total small { display: block; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .6px; }
+        .esp-total b { font-size: 16px; }
+        .esp-total .valor b { color: var(--primary-light); font-size: 19px; }
+
+        .esp-sub { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--text-dim); }
+        .esp-sub b { color: #f3c94f; letter-spacing: .6px; }
+        .esp-pagto { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+        .esp-pagto div { background: rgba(255,255,255,0.04); border: 1px solid transparent; border-radius: 10px; padding: 6px 8px; text-align: center; }
+        .esp-pagto small { display: block; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .6px; }
+        .esp-pagto b { font-size: 15px; }
+        .esp-pagto .st-pendente { background: rgba(243,201,79,0.14); border-color: rgba(243,201,79,0.6); }
+        .esp-pagto .st-pendente b { color: #f3c94f; }
+        .esp-pagto .st-pago { background: rgba(38,208,139,0.16); border-color: rgba(38,208,139,0.75); }
+        .esp-pagto .st-pago b { color: var(--primary-light); }
+        .part-dados .hora { display: block; margin-top: 2px; font-size: .82em; font-weight: 700; color: var(--text-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+        @media (min-width: 700px) {
+            body { padding: 32px; }
+            .container { padding: 36px 32px; }
+            .container[data-tela="telaEspelho"] { max-width: 560px; }
+            .container[data-tela="telaEspelho"][data-esp-n="2"] { max-width: 820px; }
+            .container[data-tela="telaEspelho"][data-esp-n="3"] { max-width: 1160px; }
+            .container[data-tela="telaEspelho"][data-esp-n="4"] { max-width: 1480px; }
+            .container[data-tela="telaEspelho"][data-esp-n="5"] { max-width: 1760px; }
+            .espelho { padding: 18px; }
+            .esp-titulo { font-size: 18px; }
         }
-        
-        h1 { 
-            color: var(--primary-light); 
-            margin-bottom: 10px; 
-            font-size: 26px; 
-            letter-spacing: 1px;
+        @media (max-width: 340px) { .esp-total .valor small { white-space: nowrap; } }
+        /* celular: espelho limpo para print (sem marca e rodapé), como no index */
+        @media (max-width: 480px) {
+            .container[data-tela="telaEspelho"] h1.marca, .container[data-tela="telaEspelho"] footer { display: none; }
+            .container[data-tela="telaEspelho"] { --pad: 14px; padding: 14px; }
         }
 
-        .subtitle {
-            color: var(--text-dim);
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
-        
-        .menu-options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .btn { 
-            width: 100%; 
-            padding: 18px; 
-            background: var(--primary); 
-            color: white; 
-            border: none; 
-            border-radius: 14px; 
-            font-weight: bold; 
-            font-size: 16px; 
-            cursor: pointer; 
-            transition: all 0.3s ease; 
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary-light);
-        }
-
-        /* Botão Admin Discreto */
-        .btn-admin {
-            background: #0f172a;
-            border: 1px solid #334155;
-            color: var(--text-dim);
-            font-size: 13px;
-            padding: 12px;
-            margin-top: 15px;
-            font-weight: 500;
-            opacity: 0.8;
-        }
-
-        .btn:hover { 
-            background: var(--primary-light); 
-            color: white;
-            transform: translateY(-2px); 
-        }
-
-        .btn-admin:hover {
-            background: var(--admin-gradient);
-            color: white;
-            border-color: #6d28d9;
-            opacity: 1;
-        }
-
-        .icon-svg {
-            margin-right: 10px;
-            width: 18px;
-            height: 18px;
-        }
-        
-        footer { 
-            margin-top: 30px; 
-            border-top: 1px solid rgba(255,255,255,0.05); 
-            padding-top: 15px; 
-        }
-
-        footer p {
-            color: var(--text-dim); 
-            font-size: 0.75rem;
-            margin: 0;
-        }
+        footer { margin-top: 26px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px; text-align: center; }
+        footer p { color: var(--text-dim); font-size: 0.75rem; margin: 0; }
+        @media (max-width: 480px) { body { padding: 10px; } .container { padding: 24px 16px; border-radius: 20px; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     </style>
 </head>
 <body>
+<div class="container" id="app" data-tela="telaHome">
+    <h1 class="marca" aria-label="Bolão Mega Sena">
+        <span class="marca-texto">
+            <svg class="estrela e1" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3Z"/></svg>
+            <span class="marca-nome">Bolão</span>
+            <span class="marca-sub">Mega Sena</span>
+            <svg class="estrela e2" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3Z"/></svg>
+        </span>
+    </h1>
 
-<div class="container">
-    <h1>BOLÃO ENTRE AMIGOS</h1>
-    <p class="subtitle">Selecione uma opção para continuar</p>
-    
-    <div class="menu-options">
-        <a href="https://maciiellucas.github.io/bolaomegasena/" class="btn">
-            <span style="margin-right:10px">🍀</span> PARTICIPAR DO BOLÃO
-        </a>
+    <!-- TELA INICIAL -->
+    <section id="telaHome" class="tela ativa">
+        <h2 class="home-tit">Painel do Bolão</h2>
+        <p class="subtitle">Selecione uma opção para continuar.</p>
+        <div class="menu">
+            <a class="btn btn-grande" href="https://maciiellucas.github.io/bolaomegasena/">🍀 PARTICIPAR DO BOLÃO</a>
+            <a class="btn btn-grande btn-ouro" href="https://maciiellucas.github.io/conferirbolao/">📊 CONFERIR RESULTADO</a>
+            <button type="button" class="btn btn-contorno" onclick="ir('telaConsulta')">🔎 VERIFICAR MEUS JOGOS</button>
+            <a class="btn btn-admin" href="https://maciiellucas.github.io/admbolao/" aria-label="Painel do Administrador" title="Administrador">⚙ admin</a>
+        </div>
+    </section>
 
-        <a href="https://maciiellucas.github.io/conferirbolao/" class="btn btn-outline">
-            <span style="margin-right:10px">📊</span> CONFERIR RESULTADO
-        </a>
+    <!-- CONSULTA -->
+    <section id="telaConsulta" class="tela">
+        <button class="voltar" onclick="ir('telaHome')">← Voltar</button>
+        <h2>Verificar meus jogos</h2>
+        <p class="subtitle" style="text-align:left">Informe o telefone cadastrado no momento da realização dos jogos.</p>
+        <label for="tel">Telefone (WhatsApp)</label>
+        <input type="tel" id="tel" placeholder="(00) 00000-0000" maxlength="15" inputmode="numeric" autocomplete="tel">
+        <div class="msg" id="msgConsulta" role="alert"></div>
+        <button class="btn" id="btnConsultar" onclick="consultar()">CONSULTAR PARTICIPAÇÕES</button>
+        <p class="dica">Aparecem todas as participações feitas com este número.</p>
+    </section>
 
-        <a href="https://maciiellucas.github.io/admbolao/" class="btn btn-admin">
-            <svg class="icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            Painel do Administrador
-        </a>
-    </div>
+    <!-- RESULTADOS -->
+    <section id="telaResultados" class="tela">
+        <button class="voltar" onclick="ir('telaConsulta')">← Nova consulta</button>
+        <div class="res-topo"><h2>Minhas participações</h2><small id="resQtd"></small></div>
+        <div class="resumo">
+            <div class="resumo-id"><div class="resumo-nome" id="resNome"></div><div class="resumo-tel" id="resTel"></div></div>
+            <div class="stats">
+                <div><b id="stPart">0</b><small>Participações</small></div>
+                <div><b id="stJogos">0</b><small>Jogos</small></div>
+                <div class="pend"><b id="stPend">0</b><small>Pendentes</small></div>
+                <div class="conf"><b id="stConf">0</b><small>Confirmados</small></div>
+            </div>
+        </div>
+        <div class="hist-tit">Histórico de participações</div>
+        <div class="lista-part" id="listaPart"></div>
+    </section>
 
-    <footer>
-        <p>&copy; 2025 | Maciel Poppe</p>
-    </footer>
+    <!-- ESPELHO (somente leitura) - mesma estrutura do index -->
+    <section id="telaEspelho" class="tela">
+        <button class="voltar" onclick="ir('telaResultados')">← Voltar às participações</button>
+        <div class="espelho" id="espelho">
+            <div class="esp-cab">
+                <div class="esp-titulo">ESPELHO DO BOLÃO <span>· MEGA-SENA</span></div>
+                <div class="esp-part"><span>Participante: <strong id="espNome"></strong></span></div>
+                <div class="esp-sub"><span>Participação <b id="espId"></b></span><span id="espData"></span></div>
+            </div>
+            <div class="esp-cotas" id="espCotas"></div>
+            <div class="esp-total">
+                <div><small>Cotas</small><b id="espTCotas">0</b></div>
+                <div><small>Jogos</small><b id="espTJogos">0</b></div>
+                <div class="valor"><small id="espValorLbl">Valor total</small><b id="espTValor">R$ 0,00</b></div>
+            </div>
+            <div class="esp-pagto">
+                <div><small>Pagamento</small><b id="espForma"></b></div>
+                <div id="espStatusBox" class="st-pendente"><small>Status</small><b id="espStatus"></b></div>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2025 | Maciel Poppe</p></footer>
 </div>
 
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzilkVriSoMAl0S1ynGwdknMgK61bnEp_EtlHgJBzvY0FxeVcGX0NlkY-SxCZv1-IbF6g/exec";
+    const JOGOS_POR_COTA = 3, PRECO_COTA = 18;
+
+    const $ = id => document.getElementById(id);
+    const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",");
+    const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const pad2 = n => String(n).padStart(2, '0');
+    const ehPago = p => /^pago/i.test(p.status || '');
+    const dataBR = iso => { const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleDateString('pt-BR'); };
+    const horaBR = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
+    const dataHoraBR = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+    const nomeDe = p => (String(p.nome || '') + ' ' + String(p.sobrenome || '')).trim();
+
+    let participacoes = [], telConsultado = "", telFormatado = "", espAtual = null;
+
+    function ir(id) {
+        document.querySelectorAll('.tela').forEach(t => t.classList.toggle('ativa', t.id === id));
+        $('app').dataset.tela = id;
+        window.scrollTo(0, 0);
+        if (id === 'telaConsulta') { mostrarMsg(''); setTimeout(() => $('tel').focus(), 50); }
+    }
+
+    /* ----- Telefone: máscara e validação ----- */
+    $('tel').addEventListener('input', e => {
+        const m = e.target.value.replace(/\D/g, '').slice(0, 11).match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+        e.target.value = !m[2] ? m[1] : '(' + m[1] + ') ' + m[2] + (m[3] ? '-' + m[3] : '');
+        e.target.classList.remove('invalido'); mostrarMsg('');
+    });
+    $('tel').addEventListener('keydown', e => { if (e.key === 'Enter') consultar(); });
+
+    function telefoneValido(d) { return /^[1-9][1-9]9\d{8}$/.test(d); }  // DDD + celular (9xxxx-xxxx)
+
+    function mostrarMsg(txt, tipo) {
+        const m = $('msgConsulta');
+        m.textContent = txt; m.className = 'msg' + (txt ? ' show ' + tipo : '');
+    }
+
+    /* ----- Consulta (somente leitura) ----- */
+    async function buscar(digitos) {
+        const r = await fetch(SCRIPT_URL + "?action=participacoes&tel=" + digitos + "&t=" + Date.now());
+        const d = await r.json();
+        if (!d || d.result !== "ok" || !Array.isArray(d.participacoes)) throw new Error("resposta inválida");
+        return d.participacoes;
+    }
+
+    async function consultar() {
+        const digitos = $('tel').value.replace(/\D/g, '');
+        if (!digitos) { $('tel').classList.add('invalido'); mostrarMsg('Informe o número de telefone.', 'erro'); return; }
+        if (!telefoneValido(digitos)) { $('tel').classList.add('invalido'); mostrarMsg('Informe um número de celular válido, com DDD: (00) 00000-0000.', 'erro'); return; }
+
+        const btn = $('btnConsultar');
+        btn.disabled = true; btn.textContent = 'CONSULTANDO...'; mostrarMsg('');
+        try {
+            const lista = await buscar(digitos);
+            if (!lista.length) { mostrarMsg('Nenhuma participação encontrada para este número.', 'vazio'); return; }
+            telConsultado = digitos; telFormatado = $('tel').value;
+            participacoes = lista;
+            renderResultados();
+            ir('telaResultados');
+        } catch (e) {
+            mostrarMsg('Não foi possível consultar agora. Verifique sua conexão e tente novamente.', 'erro');
+        } finally {
+            btn.disabled = false; btn.textContent = 'CONSULTAR PARTICIPAÇÕES';
+        }
+    }
+
+    function renderResultados() {
+        const n = participacoes.length;
+        const jogos = participacoes.reduce((t, p) => t + (p.jogos || []).length, 0);
+        const conf = participacoes.filter(ehPago).length;
+        $('resQtd').textContent = `${n} ${n === 1 ? 'encontrada' : 'encontradas'}`;
+        $('resNome').textContent = nomeDe(participacoes[participacoes.length - 1]);
+        $('resTel').textContent = 'Telefone: ' + telFormatado;
+        $('stPart').textContent = n; $('stJogos').textContent = jogos;
+        $('stPend').textContent = n - conf; $('stConf').textContent = conf;
+
+        $('listaPart').innerHTML = participacoes.map((p, i) => {
+            const pago = ehPago(p), qj = (p.jogos || []).length, valor = Number(p.valor) || p.cotas * PRECO_COTA;
+            return `
+            <article class="part ${pago ? 'pago' : 'pendente'}">
+                <div class="part-topo">
+                    <div class="part-id"><small>Participação</small><strong>#${esc(p.id)}</strong></div>
+                    <span class="badge ${pago ? 'pago' : 'pendente'}">${pago ? '✓ Pago' : '⏳ Pendente'}</span>
+                </div>
+                <div class="part-dados">
+                    <div><small>Data e hora</small><b>${dataBR(p.data)}<span class="hora">${horaBR(p.data)}</span></b></div>
+                    <div class="vl"><small>${pago ? 'Valor pago' : 'Valor pendente'}</small><b>${brl(valor)}</b></div>
+                    <div><small>${p.cotas === 1 ? 'Cota' : 'Cotas'}</small><b>${p.cotas}</b></div>
+                    <div><small>${qj === 1 ? 'Jogo' : 'Jogos'}</small><b>${qj}</b></div>
+                </div>
+                <button type="button" class="btn btn-ouro" onclick="abrirEspelho(${i})">VISUALIZAR JOGOS</button>
+            </article>`;
+        }).join('');
+    }
+
+    /* ----- Espelho individual (mesmo layout do index) ----- */
+    function renderEspelho(p) {
+        const pago = ehPago(p), valor = Number(p.valor) || p.cotas * PRECO_COTA, jogos = p.jogos || [];
+        const nomeFull = nomeDe(p);
+        $('espNome').textContent = nomeFull;
+        $('espNome').title = nomeFull;
+        $('espId').textContent = p.id;
+        $('espData').textContent = dataHoraBR(p.data);
+
+        const nCotas = jogos.length ? Math.ceil(jogos.length / JOGOS_POR_COTA) : p.cotas;
+        let html = '';
+        for (let c = 1; c <= nCotas; c++) {
+            const linhas = jogos.slice((c - 1) * JOGOS_POR_COTA, c * JOGOS_POR_COTA).map((j, k) => `
+                <div class="esp-jogo">
+                    <b class="lb lb-l">Jogo ${pad2(k + 1)}</b><b class="lb lb-c">J${k + 1}</b>
+                    <span class="esp-nums">${j.split('-').map(n => `<span class="n">${n}</span>`).join('')}</span>
+                </div>`).join('');
+            html += `
+                <div class="esp-cota">
+                    <div class="esp-cota-topo"><span class="esp-cota-nome">COTA ${String(c).padStart(3, '0')}</span><span class="esp-cota-val">${brl(PRECO_COTA)}</span></div>
+                    ${linhas}
+                </div>`;
+        }
+        $('espCotas').innerHTML = html;
+        $('app').dataset.espN = Math.min(nCotas, 5);
+        $('espTCotas').textContent = p.cotas;
+        $('espTJogos').textContent = jogos.length;
+        $('espValorLbl').textContent = pago ? 'Valor pago' : 'Valor pendente';
+        $('espTValor').textContent = brl(valor);
+        $('espForma').textContent = p.pagamento || 'Não informado';
+        $('espStatus').textContent = pago ? '✓ PAGO' : '⏳ PENDENTE';
+        $('espStatusBox').className = pago ? 'st-pago' : 'st-pendente';
+    }
+
+    // Padrão único de bolinhas: o layout se adapta sozinho (CSS); nada a ajustar por densidade
+    function ajustarEspelho() {}
+
+    function abrirEspelho(i) {
+        espAtual = participacoes[i].id;
+        renderEspelho(participacoes[i]);
+        ir('telaEspelho');
+        ajustarEspelho();
+        atualizar();   // busca o status atual no banco de dados
+    }
+
+    // Recarrega do banco; cada participação mantém o seu próprio status
+    async function atualizar() {
+        try {
+            const lista = await buscar(telConsultado);
+            if (!lista.length) return;
+            participacoes = lista;
+            renderResultados();
+            const atual = lista.find(p => p.id === espAtual);
+            if (atual && $('telaEspelho').classList.contains('ativa')) { renderEspelho(atual); ajustarEspelho(); }
+        } catch (e) { /* mantém o que já está na tela */ }
+    }
+</script>
 </body>
 </html>
